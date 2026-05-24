@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moneyball — redirecting…</title>
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body style="font: 14px/1.5 system-ui, sans-serif; max-width: 480px; margin: 4rem auto; padding: 0 1rem; color: #444;">
+  <h1 style="font-size: 18px;">Redirecting to local Moneyball…</h1>
+  <p>If this page doesn't redirect automatically within 2 seconds, your backend
+     isn't running at <code>127.0.0.1:8000</code>. Start it with
+     <code>uv run uvicorn app.main:app --host 127.0.0.1 --port 8000</code>
+     and reload this page.</p>
+  <p id="status" style="color: #888;"></p>
+  <script>
+    (function () {
+      var q = window.location.search || '';
+      if (!q) {
+        document.getElementById('status').textContent =
+          'No query string — open this URL via the bank consent flow.';
+        return;
+      }
+      window.location.replace('http://127.0.0.1:8000/connect/callback' + q);
+    })();
+  </script>
+</body>
+</html>

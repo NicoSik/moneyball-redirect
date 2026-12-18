@@ -7,9 +7,9 @@
 </head>
 <body style="font: 14px/1.5 system-ui, sans-serif; max-width: 480px; margin: 4rem auto; padding: 0 1rem; color: #444;">
   <h1 style="font-size: 18px;">Redirecting to local Moneyball…</h1>
-  <p>If this page doesn't redirect automatically within 2 seconds, your backend
-     isn't running at <code>127.0.0.1:8000</code>. Start it with
-     <code>uv run uvicorn app.main:app --host 127.0.0.1 --port 8000</code>
+  <p>If this page doesn't redirect automatically within 2 seconds, Moneyball
+     isn't running at <code>127.0.0.1:9090</code>. Start it with
+     <code>./mvnw -q exec:java</code> in the <code>demo</code> folder
      and reload this page.</p>
   <p id="status" style="color: #888;"></p>
   <script>
@@ -20,7 +20,7 @@
           'No query string — open this URL via the bank consent flow.';
         return;
       }
-      window.location.replace('http://127.0.0.1:8000/connect/callback' + q);
+      window.location.replace('http://127.0.0.1:9090/api/holdings/banks/callback' + q);
     })();
   </script>
 </body>
